@@ -1,7 +1,11 @@
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-const file = readdirSync('/input')[0];
-const value = readFileSync('/input/' + file);
-for (let i = 0; i < value.length; i += 1) {
-  if ((value[i] | 32) > 96 && (value[i] | 32) < 123) value[i] ^= 32;
+import fs from "node:fs";
+
+const input = process.env.MAKEFUN_INPUT_DIR || "/input";
+const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const name = fs.readdirSync(input)[0];
+const data = fs.readFileSync(input + "/" + name);
+for (let i = 0; i < data.length; i++) {
+  const c = data[i] | 32;
+  if (c > 96 && c < 123) data[i] ^= 32;
 }
-writeFileSync('/output/' + file.slice(0, -2) + 'out', value);
+fs.writeFileSync(output + "/" + name.replace(/in$/, "out"), data);
